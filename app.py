@@ -39,15 +39,92 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stSidebar"] {
-    background-color: #111827;
+    background: linear-gradient(180deg, #101827 0%, #17243A 100%);
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 [data-testid="stSidebar"] * {
-    color: #F9FAFB !important;
+    color: #F8FAFC;
 }
 
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #CBD5E1 !important;
+    color: #AAB8CC;
+}
+
+/* Sidebar navigation: hilangkan radio button/titik bawaan */
+[data-testid="stSidebar"] [data-testid="stRadio"] > label {
+    display: none;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] {
+    gap: 8px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 11px 13px;
+    margin: 0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* Hilangkan semua bentuk indikator radio pada berbagai versi Streamlit */
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] input[type="radio"],
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label > div:first-child,
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label > span:first-child,
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label svg,
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label [data-testid="stRadioButton"] {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label p {
+    color: #B8C4D6 !important;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.30), rgba(37, 99, 235, 0.12));
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    box-shadow: inset 3px 0 0 #60A5FA;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) p {
+    color: #FFFFFF !important;
+    font-weight: 700;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] > label:hover {
+    background: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.15);
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] button {
+    background: #2563EB;
+    color: white !important;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+[data-testid="stSidebar"] [data-testid="stButton"] button:hover {
+    background: #1D4ED8;
+    border: 0;
 }
 
 [data-testid="stMetric"] {
@@ -66,6 +143,26 @@ html, body, [class*="css"] {
 [data-testid="stMetricValue"] {
     color: #0F172A;
     font-weight: 800;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+}
+
+/* Angka KPI panjang dibungkus ke baris berikutnya, bukan dipotong menjadi ... */
+[data-testid="stMetricValue"] > div,
+[data-testid="stMetricValue"] > div > div {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    font-size: clamp(14px, 1.35vw, 23px) !important;
+    line-height: 1.2 !important;
 }
 
 [data-testid="stMetricDelta"] {
@@ -294,38 +391,99 @@ def empty_message(message):
 # ==========================================
 
 with st.sidebar:
-    st.markdown("# 📊 Fraud Analytics")
-    st.caption("FINANCIAL INTELLIGENCE PLATFORM")
+    st.markdown("""
+    <div style="padding: 12px 4px 20px 4px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <div style="
+                width:44px; height:44px; border-radius:13px;
+                background:linear-gradient(135deg,#3B82F6,#1D4ED8);
+                display:flex; align-items:center; justify-content:center;
+                font-size:23px; box-shadow:0 6px 18px rgba(37,99,235,.35);">
+                ◈
+            </div>
+            <div>
+                <div style="font-size:17px;font-weight:800;color:#F8FAFC;">
+                    Fraud<span style="color:#60A5FA;">Insight</span>
+                </div>
+                <div style="font-size:9px;letter-spacing:1.5px;color:#94A3B8;">
+                    ANALYTICS PLATFORM
+                </div>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.divider()
+    st.markdown(
+        '<div style="font-size:10px;font-weight:800;letter-spacing:1.6px;'
+        'color:#71839D;padding:8px 12px 10px;">WORKSPACE</div>',
+        unsafe_allow_html=True
+    )
 
     page = st.radio(
-        "MAIN MENU",
+        "Navigasi",
         [
             "Overview",
             "Transaction Analysis",
             "Fraud Analysis",
-            "Data Summary",
             "XGBoost Model Evaluation"
         ],
-        label_visibility="visible"
+        format_func=lambda item: {
+            "Overview": "▦   Overview",
+            "Transaction Analysis": "↗   Transaction Analysis",
+            "Fraud Analysis": "◈   Fraud Analysis",
+            "XGBoost Model Evaluation": "⌁   XGBoost Evaluation"
+        }[item],
+        label_visibility="collapsed"
     )
 
-    st.divider()
+    st.markdown("<div style='height:22px'></div>", unsafe_allow_html=True)
+    st.markdown(
+        '<div style="font-size:10px;font-weight:800;letter-spacing:1.6px;'
+        'color:#71839D;padding:8px 12px 10px;">SYSTEM</div>',
+        unsafe_allow_html=True
+    )
 
-    st.markdown("### DATABASE STATUS")
-    st.success("● MongoDB Connected")
+    st.markdown("""
+    <div style="
+        background:rgba(15, 23, 42, .55);
+        border:1px solid rgba(148,163,184,.16);
+        border-radius:12px;
+        padding:13px 14px;
+        margin:0 2px 12px 2px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+            <span style="height:8px;width:8px;border-radius:50%;
+                         background:#34D399;display:inline-block;
+                         box-shadow:0 0 10px #34D399;"></span>
+            <span style="font-size:12px;font-weight:700;color:#E2E8F0;">
+                MongoDB Connected
+            </span>
+        </div>
+        <div style="font-size:10px;color:#8FA1B8;margin-top:8px;">
+            Database
+        </div>
+        <div style="font-size:12px;color:#DCE6F4;font-weight:600;">
+            financial_fraud_db
+        </div>
+        <div style="font-size:10px;color:#8FA1B8;margin-top:8px;">
+            Auto refresh · 60 seconds
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.caption("Database: financial_fraud_db")
-    st.caption("Data refresh: 60 seconds")
-
-    if st.button("🔄 Refresh Dashboard", use_container_width=True):
+    if st.button("↻   Refresh Dashboard", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
 
-    st.divider()
-    st.caption("Financial Fraud Detection")
-    st.caption("Big Data Analytics Project")
+    st.markdown("""
+    <div style="
+        margin-top:30px;padding:14px 8px 4px;
+        border-top:1px solid rgba(148,163,184,.15);
+        color:#71839D;font-size:10px;line-height:1.7;">
+        <b style="color:#AAB8CC;">FINANCIAL FRAUD DETECTION</b><br>
+        Big Data Analytics Project<br>
+        <span style="color:#52647D;">Dashboard v1.0</span>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==========================================
@@ -727,79 +885,7 @@ elif page == "Fraud Analysis":
 
 
 # ==========================================
-# 12. DATA SUMMARY
-# ==========================================
-
-elif page == "Data Summary":
-
-    st.subheader("Data Summary")
-    st.markdown(
-        '<p class="section-caption">Browse and export processed summary datasets</p>',
-        unsafe_allow_html=True
-    )
-
-    summary_options = {
-        "Overall Summary": overall,
-        "Transaction by Date": daily,
-        "Transaction by Type": by_type,
-        "Transaction by Location": by_location,
-        "Transaction by Channel": by_channel,
-        "Transaction by Device": by_device,
-        "Fraud by Type": fraud_type
-    }
-
-    selected = st.selectbox(
-        "Select Summary Dataset",
-        list(summary_options.keys())
-    )
-
-    selected_df = summary_options[selected]
-
-    if not selected_df.empty:
-
-        st.markdown(
-            f"**{len(selected_df):,} records found**"
-        )
-
-        search = st.text_input(
-            "🔍 Search data",
-            placeholder="Enter keyword..."
-        )
-
-        display_df = selected_df.copy()
-
-        if search:
-            mask = display_df.astype(str).apply(
-                lambda col: col.str.contains(
-                    search, case=False, na=False
-                )
-            ).any(axis=1)
-
-            display_df = display_df[mask]
-
-        st.dataframe(
-            display_df,
-            use_container_width=True,
-            hide_index=True
-        )
-
-        csv = display_df.to_csv(
-            index=False
-        ).encode("utf-8")
-
-        st.download_button(
-            "⬇ Download CSV",
-            data=csv,
-            file_name=selected.lower().replace(" ", "_") + ".csv",
-            mime="text/csv"
-        )
-
-    else:
-        empty_message("Selected dataset is empty.")
-
-
-# ==========================================
-# 13. XGBOOST MODEL EVALUATION
+# 12. XGBOOST MODEL EVALUATION
 # ==========================================
 
 elif page == "XGBoost Model Evaluation":
@@ -912,7 +998,7 @@ elif page == "XGBoost Model Evaluation":
 
 
 # ==========================================
-# 14. FOOTER
+# 13. FOOTER
 # ==========================================
 
 st.divider()
